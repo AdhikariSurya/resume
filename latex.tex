@@ -1,0 +1,117 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.5in]{geometry}
+% TeX Gyre Heros (Helvetica-like) — works on Overleaf pdfLaTeX and locally.
+\usepackage[T1]{fontenc}
+\usepackage[scale=0.95]{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\definecolor{headingblue}{RGB}{0,102,204}
+\definecolor{skilltext}{HTML}{404040}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\emergencystretch=2em
+\hyphenation{wireframing categorised}
+
+% Uniform section rhythm. Spare page depth is folded into the before-skip
+% so it does not collect as a blank band at the bottom.
+\titleformat{\section}
+  {\large\bfseries\color{headingblue}}
+  {}
+  {0em}
+  {\MakeUppercase}
+  [\vspace{2.2pt}{\titlerule}]
+\titlespacing*{\section}{0pt}{16pt}{5pt}
+
+% nosep zeros the glue LaTeX adds both above and below lists (the extra
+% after-list skip was making some section gaps larger than others).
+\setlist[itemize]{
+  nosep,
+  leftmargin=1.2em,
+  itemsep=1.5pt,
+  topsep=0pt,
+  partopsep=0pt,
+  parsep=0pt,
+  before=\vspace{2pt},
+  after={}
+}
+
+% Uniform ~5.5pt between consecutive entries. No \\ after the title —
+% that inserted an empty line before itemize (\hfill\\ on dateless roles
+% made it worse). Itemize's before-skip is the ~2pt title-to-bullet gap.
+\newcommand{\entry}[2]{%
+  \par\addvspace{5.5pt}%
+  \noindent\textbf{#1}\if\relax\detokenize{#2}\relax\else\hfill #2\fi
+  \par\nopagebreak\ignorespaces
+}
+\newcommand{\projectlink}[3]{% title, URL, bracket label (e.g. Design Concept)
+  \par\addvspace{5.5pt}%
+  \noindent\textbf{#1}\, \textcolor{headingblue}{\href{#2}{Link}} (#3)%
+  \par\nopagebreak\ignorespaces
+}
+
+\begin{document}
+
+{\centering
+{\LARGE\bfseries Surya Adhikari}\\[2.5pt]
+{\large Product Designer}\\[2.5pt]
+\href{https://adhikarisurya.space}{adhikarisurya.space} \,|\,
+\href{mailto:surya.adhikari.work@gmail.com}{surya.adhikari.work@gmail.com} \,|\,
+\href{https://www.linkedin.com/in/adhikari-surya/}{linkedin.com/in/adhikari-surya} \,|\,
++91 80170 53654\par}
+
+\section{Experience}
+\entry{Product Design Intern, MoneyQ Fintech Solutions Ltd}{Apr 2026 -- Oct 2026}
+\begin{itemize}
+\item Conducted \textbf{UX research} and \textbf{competitor analysis} on payment behavior across countries to define product direction for \textbf{KrosPayz}, a mobile digital wallet for African markets.
+\item Designed KrosPayz \textbf{end to end}, owning \textbf{every screen} across \textbf{onboarding}, \textbf{accounts}, \textbf{transfers}, \textbf{remittances} (integrated with the existing KrosRemit product), and \textbf{QR and merchant payments}.
+\item Proposed and \textbf{independently owned} features beyond the original scope, including an \textbf{in-app expense tracker} and \textbf{app-wide ads integration}.
+\end{itemize}
+
+\section{Projects}
+\projectlink{Expense Insights for Google Pay}{https://adhikarisurya.space/google-pay}{Concept Design}
+\begin{itemize}
+\item Designed \textbf{6 connected mobile flows} for an Expense Insights concept, \textbf{built natively in Google Pay's design system}: category creation, in-payment tagging, expense insights, category insights, retroactive tagging, and custom date ranges.
+\item \textbf{Concept-tested with 53 UPI users:} \textbf{29 of 29} Google Pay users found it helpful, and \textbf{10 of 24} users of other apps said they'd make Google Pay their main UPI app.
+\item Projected \textbf{+0.7--2.1 pts market share} (170--510M transactions/month) if 1--3\% of rival UPI volume switches; at 5--25\% adoption, \textbf{0.4--1.9B of 7.8B} monthly payments get categorised.
+\end{itemize}
+
+\projectlink{Image Color Picker \& Color Variables}{https://www.figma.com/community/plugin/1646381355145929189/image-color-picker-color-variables}{Figma Plugin}
+\begin{itemize}
+\item Turns any image into Figma color variables: precise pixel picking (loupe, 10--500\% zoom, pinch and pan, shortcuts); name, reorder and copy swatches in Hex, RGB or HSL; one-click export creates or updates variables.
+\item Built with TypeScript, Figma Variables API, Canvas 2D and Cursor; reached 100+ unique users in under 4 months, with 150+ page views and 10 saves.
+\end{itemize}
+
+\projectlink{Bulk iPhone Mockups \& Bezels Export}{https://www.figma.com/@adhikarisurya}{Figma Plugin}
+\begin{itemize}
+\item Wraps bulk Figma frames in portrait bezels (10 iPhone models, 41 colors) with auto-fit matching, per-size mixed-frame support, live preview, editable canvas insert, and 1--4x PNG/ZIP export.
+\item Built with TypeScript, Figma Plugin API, JSZip, Cloudflare Pages and Cursor, with caching and prefetching.
+\end{itemize}
+
+\section{Leadership}
+\entry{Design Lead, BBQC (Quiz Club), VIT Chennai}{}
+\begin{itemize}
+\item Led club rebrand (logo, palette, themes, posters) and all creative; lifted engagement 80\%+ in one semester.
+\end{itemize}
+
+\entry{Designer, Google Developer Student Club (GDSC), VIT Chennai}{}
+\begin{itemize}
+\item Designed UX and visual assets for club events with cross-functional teams.
+\end{itemize}
+
+\section{Education}
+\entry{B.Tech, Computer Science and Engineering, Vellore Institute of Technology (VIT), Chennai}{2022 -- 2026}
+Relevant coursework: Human-Computer Interaction
+
+\section{Skills}
+{\setlength{\parskip}{2.5pt}%
+\textbf{Design:} {\color{skilltext}Product design, UX/UI, interaction design, mobile app design, human-centered design, design systems, wireframing, visual design, accessibility (WCAG), user research, competitive analysis, user flows, usability testing, A/B testing, Microsoft Clarity, Mixpanel}\par
+\textbf{Prototyping:} {\color{skilltext}Figma (advanced prototyping, variables), Figma Make, Origami Studio, prototyping in code}\par
+\textbf{Technical:} {\color{skilltext}HTML, CSS, JavaScript, TypeScript, SwiftUI, Figma Plugin API, Git, Cloudflare Pages}\par
+\textbf{AI \& Tools:} {\color{skilltext}Cursor, Claude Code, Codex, LLMs, MCP, Lovable, Paper.design, Sketch, FigJam, Canva}\par}
+
+\end{document}

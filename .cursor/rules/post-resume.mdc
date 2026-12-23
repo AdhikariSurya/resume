@@ -1,0 +1,23 @@
+---
+description: Push resume updates to GitHub when the user says post or update the resume
+alwaysApply: true
+---
+
+# Post / update resume on GitHub
+
+When the user says **post the resume**, **update the resume**, **push the resume**, or similar:
+
+1. Compile if `latex.tex` is newer than `latex.pdf`: `tectonic latex.tex` in the resume workspace. Copy `latex.pdf` to `Surya-Adhikari-Resume.pdf` if that file is used as the named export.
+2. Summarize what changed vs the last git commit (content, layout, dates). Do not invent changes.
+3. Commit only resume-related files (`.tex`, `.pdf`, preview/watch helpers, this rule). Skip secrets, `.DS_Store`, and unrelated junk.
+4. Commit message format (date is today in the user's timezone, or the date they give):
+
+   ```
+   Resume: YYYY-MM-DD — <short change summary>
+   ```
+
+   Body: a few bullets of what actually changed.
+5. Push to `origin` on the current branch (`main`). Do not force-push. Do not create a new GitHub repo if `origin` already exists.
+6. Reply with the commit message, the GitHub repo URL, and the short change list.
+
+The repo is `AdhikariSurya/resume`. Create a repo only if there is no remote and the user asked to set one up.

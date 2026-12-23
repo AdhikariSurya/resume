@@ -1,0 +1,18 @@
+---
+description: When the user asks to show the PDF, start the server, or preview the resume, load the live PDF preview beside the editor immediately.
+alwaysApply: true
+---
+
+# Show PDF preview beside the editor
+
+If the user says **show pdf**, **preview**, **start server**, **open the viewer**, or similar, do this immediately. Do not only compile, open Preview.app, or report a terminal.
+
+## Load the visual first
+
+1. Compile if needed: `tectonic latex.tex` in the resume workspace.
+2. Start `./watch.sh` in the background if it is not already running (recompiles on save).
+3. Start `python3 -m http.server 8765 --bind 127.0.0.1` in the background if `http://127.0.0.1:8765/preview.html` is not already serving.
+4. Open **`http://127.0.0.1:8765/preview.html`** in the Cursor IDE browser with **`position: "side"`** so the PDF sits beside the editor. Retry navigation if the first load stays on `about:blank`.
+5. Confirm the resume page is visible, then tell the user it is beside the editor.
+
+Keep `preview.html` in the repo; it embeds `latex.pdf` and refreshes when the file changes.
